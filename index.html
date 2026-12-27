@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Лабораторная 11 — ES6 + React.js</title>
+  <!-- React 17 + Babel (поддержка JSX прямо в браузере) -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f7f9;
+      color: #2c3e50;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .btn {
+      background: #4caf50;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    .btn:hover { background: #43a047; }
+    .contact-card {
+      display: inline-block;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px;
+      margin-right: 12px;
+      text-align: center;
+      width: 200px;
+    }
+    .contact-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    input {
+      padding: 8px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // --- Задачи 1 и 4: Компоненты Heading и List ---
+    function Heading() {
+      return <h2>Моя любимая еда</h2>;
+    }
+
+    function List() {
+      return (
+        <ul>
+          <li>Бекон</li>
+          <li>Яйца</li>
+          <li>Помидоры</li>
+        </ul>
+      );
+    }
+
+    // --- Задача 5: Модуль math (в браузере без сборщика продублировано здесь) ---
+    const pi = 3.1415962;
+    const doublePi = () => pi * 2;
+    const triplePi = () => pi * 3;
+
+    // --- Задача 6: Динамическое приветствие по времени суток ---
+    function DynamicGreeting() {
+      const hour = new Date().getHours();
+      let greeting = "Good Night";
+      let color = "blue";
+      if (hour >= 6 && hour < 12) {
+        greeting = "Good Morning";
+        color = "orange";
+      } else if (hour >= 12 && hour < 18) {
+        greeting = "Good Afternoon";
+        color = "green";
+      }
+      return <h2 style={{ color }}>{greeting} (сейчас {hour} ч.)</h2>;
+    }
+
+    // --- Задача 7: Карточка контакта (Props) ---
+    function ContactCard(props) {
+      return (
+        <div className="contact-card">
+          <h3>{props.name}</h3>
+          <img src={props.img} alt={props.name} />
+          <p>{props.tel}</p>
+          <p>{props.email}</p>
+        </div>
+      );
+    }
+
+    // --- Задача 8: Хуки — Счётчик ---
+    function Counter() {
+      const [count, setCount] = useState(0);
+      return (
+        <div>
+          <h2>{count}</h2>
+          <button className="btn" onClick={() => setCount(count - 1)}>-</button>
+          <button className="btn" onClick={() => setCount(count + 1)}>+</button>
+        </div>
+      );
+    }
+
+    // --- Задача 9: Время ---
+    function TimeApp() {
+      const [time, setTime] = useState(new Date().toLocaleTimeString());
+      return (
+        <div>
+          <h2>{time}</h2>
+          <button className="btn" onClick={() => setTime(new Date().toLocaleTimeString())}>
+            Get Time
+          </button>
+        </div>
+      );
+    }
+
+    // --- Задача 10: Форма Hello ---
+    function HelloForm() {
+      const [input, setInput] = useState("");
+      const [submittedName, setSubmittedName] = useState("");
+
+      function handleSubmit(e) {
+        e.preventDefault();
+        setSubmittedName(input);
+      }
+
+      return (
+        <form onSubmit={handleSubmit}>
+          <h2>Hello {submittedName}</h2>
+          <input
+            type="text"
+            placeholder="Введите имя"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+          />
+          <button className="btn" type="submit">Submit</button>
+        </form>
+      );
+    }
+
+    // --- Главный компонент App ---
+    function App() {
+      const firstName = "Даниил";
+      const lastName = "Еремеев";
+      const luckyNumber = 10;
+
+      const headingStyle = {
+        color: "#da0463",
+        borderBottom: "2px solid #da0463",
+        paddingBottom: "4px"
+      };
+
+      return (
+        <div>
+          <h1>Лабораторная работа №11 — ES6 + React.js</h1>
+
+          <div className="card">
+            <h3 style={headingStyle}>Задачи 1 и 4: Компоненты (Список еды ×2)</h3>
+            <Heading />
+            <List />
+            <List />
+          </div>
+
+          <div className="card">
+            <h3 style={headingStyle}>Задачи 2 и 3: Фигурные скобки, переменные и style</h3>
+            <p>Привет {lastName} {firstName}!</p>
+            <p>Твое счастливое число это {luckyNumber}</p>
+          </div>
+
+          <div className="card">
+            <h3 style={headingStyle}>Задача 5: Модули (math.js)</h3>
+            <ul>
+              <li>pi: {pi}</li>
+              <li>doublePi(): {doublePi()}</li>
+              <li>triplePi(): {triplePi()}</li>
+            </ul>
+          </div>
+
+          <div className="card">
+            <h3 style={headingStyle}>Задача 6: Динамическое приветствие</h3>
+            <DynamicGreeting />
+          </div>
+
+          <div className="card">
+            <h3 style={headingStyle}>Задача 7: Пропсы (Карточки)</h3>
+            <ContactCard
+              name="Иван Иванов"
+              img="https://reqres.in/img/faces/1-image.jpg"
+              tel="+7 999 111-22-33"
+              email="ivan@example.com"
+            />
+            <ContactCard
+              name="Анна Смирнова"
+              img="https://reqres.in/img/faces/2-image.jpg"
+              tel="+7 999 444-55-66"
+              email="anna@example.com"
+            />
+          </div>
+
+          <div className="card">
+            <h3 style={headingStyle}>Задача 8: Хуки (Счётчик)</h3>
+            <Counter />
+          </div>
+
+          <div className="card">
+            <h3 style={headingStyle}>Задача 9: Время</h3>
+            <TimeApp />
+          </div>
+
+          <div className="card">
+            <h3 style={headingStyle}>Задача 10: Форма Hello</h3>
+            <HelloForm />
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+</body>
+</html>
